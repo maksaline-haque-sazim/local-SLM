@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_getx_starter_template/app_config.dart';
 import 'package:flutter_getx_starter_template/bindings/global_bindings.dart';
 import 'package:flutter_getx_starter_template/localization/app_translations.dart';
-import 'package:flutter_getx_starter_template/localization/locale_service.dart';
 import 'package:flutter_getx_starter_template/routes.dart';
 import 'package:flutter_getx_starter_template/shared/services/env_config.service.dart';
 import 'package:flutter_getx_starter_template/utils/theme/theme.dart';
@@ -19,9 +18,6 @@ Future<void> main({AppConfig? config, FirebaseOptions? firebaseOptions}) async {
       WidgetsFlutterBinding.ensureInitialized();
 
   await GetStorage.init();
-
-  final localeService = await LocaleService().init();
-  Get.put(localeService);
 
   final themeService = await ThemeService().init();
   Get.put(themeService);
@@ -62,14 +58,13 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     FlutterNativeSplash.remove();
 
-    final localeService = LocaleService.instance;
     final themeService = ThemeService.instance;
 
     return GetMaterialApp(
       title: config.appName,
       debugShowCheckedModeBanner: false,
       translations: AppTranslations(),
-      locale: localeService.locale,
+      locale: AppTranslations.fallbackLocale,
       fallbackLocale: AppTranslations.fallbackLocale,
       supportedLocales: AppTranslations.supportedLocales,
       localizationsDelegates: const [

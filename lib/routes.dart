@@ -4,12 +4,11 @@ import 'package:flutter_getx_starter_template/features/auth/sign_up/bindings/sig
 import 'package:flutter_getx_starter_template/features/auth/sign_up/pages/sign_up_page.dart';
 import 'package:flutter_getx_starter_template/features/chat/bindings/chat_binding.dart';
 import 'package:flutter_getx_starter_template/features/chat/pages/chat_page.dart';
-import 'package:flutter_getx_starter_template/features/home/bindings/home_binding.dart';
-import 'package:flutter_getx_starter_template/features/home/pages/home_page.dart';
 import 'package:flutter_getx_starter_template/features/products/bindings/create_product_binding.dart';
 import 'package:flutter_getx_starter_template/features/products/pages/create_product_page.dart';
-import 'package:flutter_getx_starter_template/features/settings/bindings/settings_binding.dart';
-import 'package:flutter_getx_starter_template/features/settings/pages/settings_page.dart';
+import 'package:flutter_getx_starter_template/features/settings/pages/about_page.dart';
+import 'package:flutter_getx_starter_template/features/shell/bindings/shell_binding.dart';
+import 'package:flutter_getx_starter_template/features/shell/pages/shell_page.dart';
 import 'package:flutter_getx_starter_template/shared/middleware/auth_middleware.dart';
 import 'package:get/get.dart';
 
@@ -18,7 +17,7 @@ class Routes {
   static const String chat = '/chat';
   static const String login = '/login';
   static const String signUp = '/sign-up';
-  static const String settings = '/settings';
+  static const String about = '/about';
   static const String createProduct = '/products/create';
 }
 
@@ -36,8 +35,8 @@ class AppPages {
     ),
     GetPage(
       name: Routes.home,
-      page: () => const HomePage(),
-      binding: HomeBinding(),
+      page: () => const ShellPage(),
+      binding: ShellBinding(),
       middlewares: [AuthMiddleware(isAuthRequired: false)],
     ),
     GetPage(
@@ -47,9 +46,8 @@ class AppPages {
       middlewares: [AuthMiddleware(isAuthRequired: false)],
     ),
     GetPage(
-      name: Routes.settings,
-      page: () => const SettingsPage(),
-      binding: SettingsBinding(),
+      name: Routes.about,
+      page: () => const AboutPage(),
       middlewares: [AuthMiddleware(isAuthRequired: false)],
     ),
     GetPage(

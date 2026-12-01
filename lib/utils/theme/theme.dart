@@ -4,209 +4,184 @@ import 'package:flutter_getx_starter_template/utils/theme/app_colors.dart';
 class AppTheme {
   AppTheme._();
 
-  static ThemeData lightTheme = ThemeData(
-    useMaterial3: true,
+  static final ThemeData lightTheme = _build(
     brightness: Brightness.light,
-    colorScheme: const ColorScheme(
-      brightness: Brightness.light,
-      primary: AppColors.primary,
-      onPrimary: Colors.white,
-      secondary: AppColors.lightSurfaceSoft,
-      onSecondary: AppColors.primary,
-      error: AppColors.error,
-      onError: Colors.white,
-      surface: AppColors.lightSurface,
-      onSurface: AppColors.lightTextPrimary,
-      onSurfaceVariant: AppColors.lightTextSecondary,
-      outline: Color(0xFFE2E8F0),
-      outlineVariant: AppColors.lightTextMuted,
-      surfaceContainerHighest: AppColors.lightSurfaceSoft,
-    ),
-    scaffoldBackgroundColor: AppColors.lightSurface,
-    textTheme: const TextTheme(
-      bodyLarge: TextStyle(color: AppColors.lightTextPrimary),
-      bodyMedium: TextStyle(color: AppColors.lightTextSecondary),
-      bodySmall: TextStyle(color: AppColors.lightTextMuted),
-      titleLarge: TextStyle(
-        fontSize: 24,
-        fontWeight: FontWeight.w600,
-        letterSpacing: -1,
-        color: AppColors.lightTextPrimary,
-      ),
-      labelLarge: TextStyle(
-        fontWeight: FontWeight.w600,
-        color: AppColors.lightTextPrimary,
-      ),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.lightSurface,
-      foregroundColor: AppColors.lightTextPrimary,
-      elevation: 0,
-    ),
-    cardColor: AppColors.lightSurfaceSoft,
-    cardTheme: CardThemeData(
-      color: AppColors.lightSurfaceSoft,
-      elevation: 0,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    ),
-    inputDecorationTheme: _inputDecorationTheme(
-      fillColor: AppColors.lightSurface,
-      borderColor: const Color(0xFFE2E8F0),
-      hintColor: AppColors.lightTextMuted,
-      errorColor: AppColors.error,
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.lightTextPrimary,
-        side: const BorderSide(color: AppColors.lightTextPrimary),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      ),
-    ),
-    datePickerTheme: DatePickerThemeData(
-      backgroundColor: AppColors.lightSurface,
-      headerBackgroundColor: AppColors.primary,
-      headerForegroundColor: Colors.white,
-      dayForegroundColor: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) return Colors.white;
-        return AppColors.lightTextPrimary;
-      }),
-      dayBackgroundColor: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) return AppColors.primary;
-        return null;
-      }),
-      todayForegroundColor: const WidgetStatePropertyAll(AppColors.primary),
-      todayBorder: const BorderSide(color: AppColors.primary),
-    ),
-    timePickerTheme: TimePickerThemeData(
-      backgroundColor: AppColors.lightSurface,
-      dialHandColor: AppColors.primary,
-      hourMinuteTextColor: AppColors.lightTextPrimary,
-      dayPeriodTextColor: AppColors.lightTextPrimary,
-    ),
-    extensions: const [
-      AppCustomColors(
-        successSoft: AppColors.lightSuccessSoft,
-        onSuccessSoft: AppColors.successDark,
-        surfaceSoft: AppColors.lightSurfaceSoft,
-        textMuted: AppColors.lightTextMuted,
-      ),
-    ],
+    primary: AppColors.primary,
+    onPrimary: AppColors.lightSurface,
+    surface: AppColors.lightSurface,
+    surfaceSoft: AppColors.lightSurfaceSoft,
+    border: AppColors.lightBorder,
+    textPrimary: AppColors.lightTextPrimary,
+    textSecondary: AppColors.lightTextSecondary,
+    textMuted: AppColors.lightTextMuted,
+    error: AppColors.error,
   );
 
-  static ThemeData darkTheme = ThemeData(
-    useMaterial3: true,
+  static final ThemeData darkTheme = _build(
     brightness: Brightness.dark,
-    colorScheme: const ColorScheme(
-      brightness: Brightness.dark,
-      primary: AppColors.primary,
-      onPrimary: Colors.white,
-      secondary: AppColors.darkSurfaceSoft,
-      onSecondary: AppColors.darkTextPrimary,
-      error: AppColors.errorDark,
-      onError: Colors.white,
-      surface: AppColors.darkSurface,
-      onSurface: AppColors.darkTextPrimary,
-      onSurfaceVariant: AppColors.darkTextSecondary,
-      outline: AppColors.darkSurfaceSoft,
-      outlineVariant: AppColors.darkTextSecondary,
-      surfaceContainerHighest: AppColors.darkSurfaceSoft,
-    ),
-    scaffoldBackgroundColor: AppColors.darkSurface,
-    textTheme: const TextTheme(
-      bodyLarge: TextStyle(color: AppColors.darkTextPrimary),
-      bodyMedium: TextStyle(color: AppColors.darkTextSecondary),
-      bodySmall: TextStyle(color: AppColors.darkTextSecondary),
-      titleLarge: TextStyle(
-        fontSize: 24,
-        fontWeight: FontWeight.w600,
-        letterSpacing: -1,
-        color: AppColors.darkTextPrimary,
-      ),
-      labelLarge: TextStyle(
-        fontWeight: FontWeight.w600,
-        color: AppColors.darkTextPrimary,
-      ),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.darkSurface,
-      foregroundColor: AppColors.darkTextPrimary,
-      elevation: 0,
-    ),
-    cardColor: AppColors.darkSurfaceSoft,
-    cardTheme: CardThemeData(
-      color: AppColors.darkSurfaceSoft,
-      elevation: 0,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    ),
-    inputDecorationTheme: _inputDecorationTheme(
-      fillColor: AppColors.darkSurface,
-      borderColor: AppColors.darkSurfaceSoft,
-      hintColor: AppColors.darkTextSecondary,
-      errorColor: AppColors.errorDark,
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.darkTextPrimary,
-        side: const BorderSide(color: AppColors.darkSurfaceSoft),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      ),
-    ),
-    datePickerTheme: DatePickerThemeData(
-      backgroundColor: AppColors.darkSurface,
-      headerBackgroundColor: AppColors.primary,
-      headerForegroundColor: Colors.white,
-      dayForegroundColor: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) return Colors.white;
-        return AppColors.darkTextPrimary;
-      }),
-      dayBackgroundColor: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) return AppColors.primary;
-        return null;
-      }),
-      todayForegroundColor: const WidgetStatePropertyAll(AppColors.primary),
-      todayBorder: const BorderSide(color: AppColors.primary),
-    ),
-    timePickerTheme: TimePickerThemeData(
-      backgroundColor: AppColors.darkSurface,
-      dialHandColor: AppColors.primary,
-      hourMinuteTextColor: AppColors.darkTextPrimary,
-      dayPeriodTextColor: AppColors.darkTextPrimary,
-    ),
-    extensions: const [
-      AppCustomColors(
-        successSoft: AppColors.darkSuccessSoft,
-        onSuccessSoft: AppColors.success,
-        surfaceSoft: AppColors.darkSurfaceSoft,
-        textMuted: AppColors.darkTextSecondary,
-      ),
-    ],
+    primary: AppColors.primaryDark,
+    onPrimary: AppColors.darkSurface,
+    surface: AppColors.darkSurface,
+    surfaceSoft: AppColors.darkSurfaceSoft,
+    border: AppColors.darkBorder,
+    textPrimary: AppColors.darkTextPrimary,
+    textSecondary: AppColors.darkTextSecondary,
+    textMuted: AppColors.darkTextMuted,
+    error: AppColors.errorDark,
   );
+
+  static ThemeData _build({
+    required Brightness brightness,
+    required Color primary,
+    required Color onPrimary,
+    required Color surface,
+    required Color surfaceSoft,
+    required Color border,
+    required Color textPrimary,
+    required Color textSecondary,
+    required Color textMuted,
+    required Color error,
+  }) {
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
+    );
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: brightness,
+      colorScheme: ColorScheme(
+        brightness: brightness,
+        primary: primary,
+        onPrimary: onPrimary,
+        secondary: surfaceSoft,
+        onSecondary: textPrimary,
+        error: error,
+        onError: Colors.white,
+        surface: surface,
+        onSurface: textPrimary,
+        onSurfaceVariant: textSecondary,
+        outline: border,
+        outlineVariant: border,
+        surfaceContainerHighest: surfaceSoft,
+      ),
+      scaffoldBackgroundColor: surface,
+      splashFactory: NoSplash.splashFactory,
+      textTheme: TextTheme(
+        bodyLarge: TextStyle(color: textPrimary),
+        bodyMedium: TextStyle(color: textSecondary),
+        bodySmall: TextStyle(color: textMuted),
+        titleLarge: TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -1,
+          color: textPrimary,
+        ),
+        labelLarge: TextStyle(fontWeight: FontWeight.w600, color: textPrimary),
+      ),
+      appBarTheme: AppBarTheme(
+        backgroundColor: surface,
+        foregroundColor: textPrimary,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
+      cardColor: surfaceSoft,
+      cardTheme: CardThemeData(
+        color: surfaceSoft,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      dividerTheme: DividerThemeData(color: border, space: 1, thickness: 1),
+      inputDecorationTheme: _inputDecorationTheme(
+        fillColor: surfaceSoft,
+        borderColor: Colors.transparent,
+        focusColor: textMuted,
+        hintColor: textMuted,
+        errorColor: error,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primary,
+          foregroundColor: onPrimary,
+          elevation: 0,
+          shape: shape,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: textPrimary,
+          side: BorderSide(color: border),
+          shape: shape,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: textPrimary),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.selected) ? onPrimary : textMuted,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.selected) ? primary : surfaceSoft,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? primary : border,
+        ),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: primary,
+        linearTrackColor: surfaceSoft,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: textPrimary,
+        contentTextStyle: TextStyle(color: surface),
+        behavior: SnackBarBehavior.floating,
+        shape: shape,
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: surface,
+        headerBackgroundColor: primary,
+        headerForegroundColor: onPrimary,
+        dayForegroundColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return onPrimary;
+          return textPrimary;
+        }),
+        dayBackgroundColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) return primary;
+          return null;
+        }),
+        todayForegroundColor: WidgetStatePropertyAll(textPrimary),
+        todayBorder: BorderSide(color: textPrimary),
+      ),
+      timePickerTheme: TimePickerThemeData(
+        backgroundColor: surface,
+        dialHandColor: primary,
+        hourMinuteTextColor: textPrimary,
+        dayPeriodTextColor: textPrimary,
+      ),
+      extensions: [
+        AppCustomColors(
+          successSoft: surfaceSoft,
+          onSuccessSoft: textPrimary,
+          surfaceSoft: surfaceSoft,
+          textMuted: textMuted,
+        ),
+      ],
+    );
+  }
 
   static InputDecorationTheme _inputDecorationTheme({
     required Color fillColor,
     required Color borderColor,
+    required Color focusColor,
     required Color hintColor,
     required Color errorColor,
   }) {
     OutlineInputBorder border([Color? color, double width = 1]) {
       return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(24),
         borderSide: BorderSide(color: color ?? borderColor, width: width),
       );
     }
@@ -215,10 +190,10 @@ class AppTheme {
       filled: true,
       fillColor: fillColor,
       hintStyle: TextStyle(color: hintColor),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       border: border(),
       enabledBorder: border(),
-      focusedBorder: border(AppColors.primary, 2),
+      focusedBorder: border(focusColor, 1),
       errorBorder: border(errorColor),
       focusedErrorBorder: border(errorColor, 2),
     );

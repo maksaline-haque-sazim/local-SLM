@@ -32,11 +32,6 @@ enum TranslationKeys {
   serverMaintenanceMessage('server_maintenance_message'),
   noInternetTitle('no_internet_title'),
   noInternetMessage('no_internet_message'),
-  settingsTitle('settings_title'),
-  settingsLanguageTitle('settings_language_title'),
-  settingsLanguageSubtitle('settings_language_subtitle'),
-  settingsThemeTitle('settings_theme_title'),
-  settingsThemeSubtitle('settings_theme_subtitle'),
   snackbarDismiss('snackbar_dismiss'),
   drawerSettings('drawer_settings'),
   appName('app_name'),
@@ -86,7 +81,8 @@ enum TranslationKeys {
   chatCopy('chat_copy'),
   chatCopied('chat_copied'),
   chatRegenerate('chat_regenerate'),
-  chatStats('chat_stats');
+  chatStats('chat_stats'),
+  settings('settings');
 
   final String key;
 

@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 class AppTranslations extends Translations {
   static const Locale fallbackLocale = Locale('en');
 
-  static const List<Locale> supportedLocales = [Locale('en'), Locale('ar')];
+  static const List<Locale> supportedLocales = [Locale('en')];
 
   @override
   Map<String, Map<String, String>> get keys => {
@@ -51,13 +51,6 @@ class AppTranslations extends Translations {
           'The server is temporarily unavailable. Please try again later.',
       TranslationKeys.noInternetTitle.key: 'No Internet Connection',
       TranslationKeys.noInternetMessage.key: 'Please connect to use the app.',
-      TranslationKeys.settingsTitle.key: 'Settings',
-      TranslationKeys.settingsLanguageTitle.key: 'Language',
-      TranslationKeys.settingsLanguageSubtitle.key:
-          'Switch between English and Arabic',
-      TranslationKeys.settingsThemeTitle.key: 'Dark Mode',
-      TranslationKeys.settingsThemeSubtitle.key:
-          'Toggle light and dark appearance',
       TranslationKeys.snackbarDismiss.key: 'DISMISS',
       TranslationKeys.drawerSettings.key: 'Settings',
       TranslationKeys.drawerCreateProduct.key: 'Create Product',
@@ -89,6 +82,7 @@ class AppTranslations extends Translations {
       TranslationKeys.homeCancel.key: 'Cancel',
       TranslationKeys.homeChat.key: 'Chat',
       TranslationKeys.homeDelete.key: 'Delete',
+      TranslationKeys.settings.key: 'Settings',
       TranslationKeys.homeDownloadFailed.key:
           'Download failed. Tap to try again.',
       TranslationKeys.homeDeleteTitle.key: 'Delete model?',
@@ -113,109 +107,6 @@ class AppTranslations extends Translations {
       TranslationKeys.chatCopied.key: 'Copied to clipboard',
       TranslationKeys.chatRegenerate.key: 'Regenerate',
       TranslationKeys.chatStats.key: '@rate tokens/min  ·  @time',
-    },
-    'ar': {
-      TranslationKeys.loginTitle.key: 'مرحباً بعودتك',
-      TranslationKeys.loginPage.key: 'صفحة تسجيل الدخول',
-      TranslationKeys.loginSubtitle.key:
-          'أدخل أي بريد إلكتروني وكلمة مرور للمتابعة.',
-      TranslationKeys.loginEmailLabel.key: 'البريد الإلكتروني',
-      TranslationKeys.loginEmailHint.key: 'you@example.com',
-      TranslationKeys.loginPasswordLabel.key: 'كلمة المرور',
-      TranslationKeys.loginPasswordHint.key: 'أدخل كلمة المرور',
-      TranslationKeys.loginSubmit.key: 'تسجيل الدخول',
-      TranslationKeys.loginGoToSignUp.key: 'إنشاء حساب',
-      TranslationKeys.loginErrorMessage.key:
-          'تعذر تسجيل الدخول. يرجى المحاولة مرة أخرى.',
-      TranslationKeys.signUpTitle.key: 'إنشاء حساب',
-      TranslationKeys.signUpSubtitle.key: 'أدخل أي بيانات لإنشاء حساب تجريبي.',
-      TranslationKeys.signUpNameLabel.key: 'الاسم',
-      TranslationKeys.signUpNameHint.key: 'اسمك',
-      TranslationKeys.signUpEmailLabel.key: 'البريد الإلكتروني',
-      TranslationKeys.signUpEmailHint.key: 'you@example.com',
-      TranslationKeys.signUpPasswordLabel.key: 'كلمة المرور',
-      TranslationKeys.signUpPasswordHint.key: 'أدخل كلمة المرور',
-      TranslationKeys.signUpConfirmPasswordLabel.key: 'تأكيد كلمة المرور',
-      TranslationKeys.signUpConfirmPasswordHint.key: 'أعد إدخال كلمة المرور',
-      TranslationKeys.signUpSubmit.key: 'إنشاء حساب',
-      TranslationKeys.signUpGoToLogin.key: 'لديك حساب؟ تسجيل الدخول',
-      TranslationKeys.signUpErrorMessage.key:
-          'تعذر إنشاء الحساب. يرجى المحاولة مرة أخرى.',
-      TranslationKeys.homePage.key: 'الصفحة الرئيسية',
-      TranslationKeys.validationRequired.key: 'هذا الحقل مطلوب',
-      TranslationKeys.validationMinLength.key:
-          'يجب أن يكون على الأقل @min أحرف',
-      TranslationKeys.validationPositiveNumber.key: 'أدخل رقماً أكبر من صفر',
-      TranslationKeys.validationNonNegativeInteger.key:
-          'أدخل عدداً صحيحاً صفر أو أكثر',
-      TranslationKeys.errorTitle.key: 'خطأ',
-      TranslationKeys.serverErrorTitle.key: 'خطأ في الخادم',
-      TranslationKeys.serverMaintenanceMessage.key:
-          'الخادم غير متاح مؤقتاً. يرجى المحاولة مرة أخرى لاحقاً.',
-      TranslationKeys.noInternetTitle.key: 'لا يوجد اتصال بالإنترنت',
-      TranslationKeys.noInternetMessage.key:
-          'يرجى الاتصال بالإنترنت لاستخدام التطبيق.',
-      TranslationKeys.settingsTitle.key: 'الإعدادات',
-      TranslationKeys.settingsLanguageTitle.key: 'اللغة',
-      TranslationKeys.settingsLanguageSubtitle.key:
-          'التبديل بين الإنجليزية والعربية',
-      TranslationKeys.settingsThemeTitle.key: 'الوضع الداكن',
-      TranslationKeys.settingsThemeSubtitle.key:
-          'التبديل بين المظهر الفاتح والداكن',
-      TranslationKeys.snackbarDismiss.key: 'إغلاق',
-      TranslationKeys.drawerSettings.key: 'الإعدادات',
-      TranslationKeys.drawerCreateProduct.key: 'إنشاء منتج',
-      TranslationKeys.drawerLogout.key: 'تسجيل الخروج',
-      TranslationKeys.appName.key: 'قالب فلاتر',
-      TranslationKeys.commonDone.key: 'تم',
-      TranslationKeys.productsCreateTitle.key: 'إنشاء منتج',
-      TranslationKeys.productsCreateSubtitle.key:
-          'املأ التفاصيل أدناه لإضافة منتج جديد.',
-      TranslationKeys.productsNameLabel.key: 'الاسم',
-      TranslationKeys.productsNameHint.key: 'اسم المنتج',
-      TranslationKeys.productsDescriptionLabel.key: 'الوصف',
-      TranslationKeys.productsDescriptionHint.key: 'وصف قصير للمنتج',
-      TranslationKeys.productsPriceLabel.key: 'السعر',
-      TranslationKeys.productsPriceHint.key: '0.00',
-      TranslationKeys.productsStockLabel.key: 'المخزون',
-      TranslationKeys.productsStockHint.key: '0',
-      TranslationKeys.productsCreateSubmit.key: 'إنشاء المنتج',
-      TranslationKeys.productsCreateSuccessTitle.key: 'نجاح',
-      TranslationKeys.productsCreateSuccessMessage.key: 'تم إنشاء المنتج بنجاح',
-      TranslationKeys.productsCreateErrorMessage.key:
-          'فشل إنشاء المنتج. يرجى المحاولة مرة أخرى.',
-      TranslationKeys.homeHeadline.key: 'ذكاء اصطناعي خاص،\nعلى جهازك مباشرة',
-      TranslationKeys.homeSubtitle.key: 'تحدث مع نموذج لغوي صغير يعمل بدون إنترنت بالكامل. لا شيء يغادر هاتفك.',
-      TranslationKeys.homeModelsTitle.key: 'النماذج',
-      TranslationKeys.homeDownload.key: 'تنزيل',
-      TranslationKeys.homeResume.key: 'استئناف',
-      TranslationKeys.homeCancel.key: 'إلغاء',
-      TranslationKeys.homeChat.key: 'محادثة',
-      TranslationKeys.homeDelete.key: 'حذف',
-      TranslationKeys.homeDownloadFailed.key:
-          'فشل التنزيل. اضغط للمحاولة مرة أخرى.',
-      TranslationKeys.homeDeleteTitle.key: 'حذف النموذج؟',
-      TranslationKeys.homeDeleteMessage.key:
-          'سيتم حذف @name من جهازك. يمكنك تنزيله مرة أخرى لاحقًا.',
-      TranslationKeys.homeDownloadedLabel.key: 'جاهز للمحادثة',
-      TranslationKeys.chatLoadingModel.key: 'جارٍ تحميل النموذج في الذاكرة',
-      TranslationKeys.chatLoadingHint.key:
-          'قد يستغرق هذا بعض الوقت في المرة الأولى.',
-      TranslationKeys.chatLoadErrorTitle.key: 'تعذر تحميل النموذج',
-      TranslationKeys.chatRetry.key: 'حاول مرة أخرى',
-      TranslationKeys.chatEmptyTitle.key: 'اسأل أي شيء',
-      TranslationKeys.chatEmptySubtitle.key:
-          'النموذج جاهز. اكتب رسالة بالأسفل للحصول على رد.',
-      TranslationKeys.chatInputHint.key: 'اكتب رسالتك',
-      TranslationKeys.chatYouLabel.key: 'أنت',
-      TranslationKeys.chatModelLabel.key: 'Gemma 3',
-      TranslationKeys.chatGenerating.key: 'جارٍ التفكير',
-      TranslationKeys.chatGenerationError.key: 'حدث خطأ أثناء إنشاء الرد.',
-      TranslationKeys.chatReset.key: 'إعادة تعيين المحادثة',
-      TranslationKeys.chatCopy.key: 'نسخ',
-      TranslationKeys.chatCopied.key: 'تم النسخ إلى الحافظة',
-      TranslationKeys.chatRegenerate.key: 'إعادة الإنشاء',
-      TranslationKeys.chatStats.key: '@rate رمز/دقيقة  ·  @time',
     },
   };
 }

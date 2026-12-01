@@ -8,6 +8,7 @@ class SlmModelEntity {
     required this.fileName,
     required this.url,
     required this.sizeBytes,
+    required this.summary,
   });
 
   /// Stable identifier, also used to pass the model to the chat page.
@@ -24,6 +25,9 @@ class SlmModelEntity {
 
   /// Exact size of the file; used for progress and to verify the download.
   final int sizeBytes;
+
+  /// Short description of what the model is good at.
+  final String summary;
 
   String get sizeLabel {
     const megabyte = 1024 * 1024;
