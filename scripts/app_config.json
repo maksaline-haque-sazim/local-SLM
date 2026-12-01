@@ -14,9 +14,9 @@
   },
   "ios": {
     "bundleId": {
-      "development": "com.maksaline.local_slm.dev",
-      "staging": "com.maksaline.local_slm.stg",
-      "production": "com.maksaline.local_slm"
+      "development": "com.maksaline.localslm.dev",
+      "staging": "com.maksaline.localslm.stg",
+      "production": "com.maksaline.localslm"
     }
   }
 }

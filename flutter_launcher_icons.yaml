@@ -1,0 +1,10 @@
+# Flavors share android/app/src/main and ios/Runner assets, so one set covers
+# development, staging and production.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/logos/logo.png
+  remove_alpha_ios: true
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: assets/logos/logo_foreground.png
+  adaptive_icon_monochrome: assets/logos/logo_foreground.png

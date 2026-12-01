@@ -3,7 +3,7 @@ import 'package:flutter_getx_starter_template/utils/constants/sizes.dart';
 import 'package:flutter_getx_starter_template/utils/theme/app_typography.dart';
 import 'package:flutter_getx_starter_template/utils/theme/theme_extensions.dart';
 
-/// Closing credit shown at the bottom of the About page.
+
 class DevelopedBy extends StatelessWidget {
   const DevelopedBy({super.key});
 
@@ -28,21 +28,6 @@ class DevelopedBy extends StatelessWidget {
           ],
         ),
         const SizedBox(height: Sizes.lg),
-        Container(
-          width: 56,
-          height: 56,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: colors.primary,
-            shape: BoxShape.circle,
-          ),
-          child: Text(
-            'M',
-            style: AppTypography.getHeading3(false)
-                .copyWith(color: colors.onPrimary),
-          ),
-        ),
-        const SizedBox(height: Sizes.md),
         Text(
           'DEVELOPED BY',
           style: AppTypography.getParagraphMiniMedium(false)

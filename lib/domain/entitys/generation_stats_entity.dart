@@ -1,4 +1,3 @@
-/// Speed figures for one finished reply.
 class GenerationStatsEntity {
   const GenerationStatsEntity({
     required this.completionTokens,
@@ -8,13 +7,17 @@ class GenerationStatsEntity {
   final int completionTokens;
   final Duration duration;
 
-  /// Generated tokens per minute, or 0 when the duration is unknown.
+
   double get tokensPerMinute {
     final seconds = duration.inMicroseconds / Duration.microsecondsPerSecond;
     return seconds <= 0 ? 0 : completionTokens / seconds * 60;
   }
 
-  /// Duration as `3.4 s`, or `1 m 05 s` for long replies.
+  double get tokensPerSecond {
+    final seconds = duration.inMicroseconds / Duration.microsecondsPerSecond;
+    return seconds <= 0 ? 0 : completionTokens / seconds;
+  }
+
   String get durationLabel {
     final seconds = duration.inMicroseconds / Duration.microsecondsPerSecond;
     if (seconds < 60) {

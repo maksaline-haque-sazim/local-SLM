@@ -106,7 +106,7 @@ class AppTranslations extends Translations {
       TranslationKeys.chatCopy.key: 'Copy',
       TranslationKeys.chatCopied.key: 'Copied to clipboard',
       TranslationKeys.chatRegenerate.key: 'Regenerate',
-      TranslationKeys.chatStats.key: '@rate tokens/min  ·  @time',
+      TranslationKeys.chatStats.key: '@rate tokens/sec  ·  @time',
     },
   };
 }

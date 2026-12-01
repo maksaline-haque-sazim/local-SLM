@@ -4,6 +4,7 @@ import 'package:flutter_getx_starter_template/features/settings/widgets/about_se
 import 'package:flutter_getx_starter_template/features/settings/widgets/developed_by.dart';
 import 'package:flutter_getx_starter_template/utils/constants/sizes.dart';
 import 'package:flutter_getx_starter_template/utils/theme/app_typography.dart';
+import 'package:flutter_getx_starter_template/utils/theme/theme_extensions.dart';
 import 'package:get/get.dart';
 
 class AboutPage extends StatelessWidget {
@@ -11,9 +12,16 @@ class AboutPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text('About', style: AppTypography.getHeading4(false)),
+        title: Text(
+          'About',
+          style: AppTypography.getHeading4(
+            false,
+          ).copyWith(color: colors.onSurface),
+        ),
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded),

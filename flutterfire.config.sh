@@ -11,7 +11,10 @@ if [[ $# -lt 1 ]]; then
 fi
 
 ENV="$1"
+# Android ids may contain underscores; Apple bundle ids may not (letters, digits,
+# hyphens, dots only). These must match the ids in Gradle and the Xcode project.
 PACKAGE_BASE="com.maksaline.local_slm"
+IOS_BUNDLE_BASE="com.maksaline.localslm"
 
 if [[ $# -lt 2 ]]; then
   echo "Enter Firebase project ID for $ENV environment:"
@@ -22,17 +25,17 @@ fi
 
 case "$ENV" in
   development)
-    BUNDLE_ID="${PACKAGE_BASE}.dev"
+    BUNDLE_ID="${IOS_BUNDLE_BASE}.dev"
     PACKAGE_NAME="${PACKAGE_BASE}.dev"
     ;;
   staging|stg)
     ENV=staging
-    BUNDLE_ID="${PACKAGE_BASE}.stg"
+    BUNDLE_ID="${IOS_BUNDLE_BASE}.stg"
     PACKAGE_NAME="${PACKAGE_BASE}.stg"
     ;;
   production|prod)
     ENV=production
-    BUNDLE_ID="${PACKAGE_BASE}"
+    BUNDLE_ID="${IOS_BUNDLE_BASE}"
     PACKAGE_NAME="${PACKAGE_BASE}"
     ;;
   *)

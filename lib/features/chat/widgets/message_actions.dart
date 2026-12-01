@@ -7,7 +7,7 @@ import 'package:flutter_getx_starter_template/utils/constants/sizes.dart';
 import 'package:flutter_getx_starter_template/utils/theme/app_typography.dart';
 import 'package:get/get.dart';
 
-/// Speed figures plus copy and regenerate buttons under a finished reply.
+
 class MessageActions extends GetView<ChatController> {
   const MessageActions({super.key, required this.message, required this.color});
 
@@ -22,14 +22,13 @@ class MessageActions extends GetView<ChatController> {
     final stats = message.stats;
     final muted = color.withValues(alpha: 0.7);
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         if (stats != null)
           Text(
             TranslationKeys.chatStats.trParams({
-              'rate': stats.tokensPerMinute.round().toString(),
+              'rate': stats.tokensPerSecond.round().toString(),
               'time': stats.durationLabel,
             }),
             style: AppTypography.getParagraphMiniRegular(isArabic)

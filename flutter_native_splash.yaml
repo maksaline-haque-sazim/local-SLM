@@ -1,11 +1,16 @@
+# Same splash for all flavors (they share main/ and Runner/ resources).
 flutter_native_splash:
   android: true
   ios: true
   web: false
 
-  color: "#000721"
-  image: assets/logos/sazim-logo.png
+  color: "#000000"
+  image: assets/logos/logo_foreground.png
+
+  color_dark: "#000000"
+  image_dark: assets/logos/logo_foreground.png
 
   android_12:
-    color: "#000721"
-    image: assets/logos/sazim-logo.png
+    color: "#000000"
+    image: assets/logos/logo_foreground.png
+    icon_background_color: "#000000"
