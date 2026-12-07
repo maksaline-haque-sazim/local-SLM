@@ -8,15 +8,14 @@ class InferenceService extends GetxService {
   static InferenceService get instance => Get.find<InferenceService>();
 
   static const GenerationParams _generationParams = GenerationParams(
-    maxTokens: 1024,
+    maxTokens: 2048,
     temp: 0.4,
     topP: 0.9,
+    speculativeDecoding: true,
   );
 
   final ModelService _modelService = ModelService.instance;
 
-  /// Streams the reply. Text arrives as deltas; the final event carries the
-  /// [GenerationStatsEntity] reported by llamadart (token count and duration).
   Stream<InferenceEvent> generate(
     String prompt, {
     List<ChatMessageEntity> history = const [],
@@ -46,7 +45,6 @@ class InferenceService extends GetxService {
           if (usage != null) {
             stats = GenerationStatsEntity(
               completionTokens: usage.completionTokens,
-              // Falls back to wall-clock time if the backend gave no duration.
               duration: usage.duration ?? stopwatch.elapsed,
             );
           }

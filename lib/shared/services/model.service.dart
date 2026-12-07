@@ -9,7 +9,7 @@ class ModelService extends GetxService {
   static ModelService get instance => Get.find<ModelService>();
 
   static const ModelParams _modelParams = ModelParams(
-    contextSize: 2048,
+    contextSize: 4096,
     gpuLayers: 0,
   );
 

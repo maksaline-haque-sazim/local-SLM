@@ -62,7 +62,27 @@ class ModelCatalog {
       fileName: 'Qwen3-1.7B-Q4_K_M.gguf',
       url: 'https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf',
       sizeBytes: 1107409472,
-      summary: 'The most capable model in this app. It has the best reasoning, coding help and instruction following of the set, and suits harder questions on phones with plenty of free memory.',
+      summary: 'A strong all-rounder from the Qwen3 family. It has solid reasoning, coding help and instruction following, and suits harder questions on phones with a couple of GB of free memory.',
+    ),
+    SlmModelEntity(
+      id: 'gemma4-e2b',
+      name: 'Gemma 4 E2B',
+      family: 'Gemma 4',
+      parameters: 'E2B',
+      fileName: 'gemma-4-E2B-it-Q4_K_M.gguf',
+      url: 'https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf',
+      sizeBytes: 3106738272,
+      summary: 'Google\'s on-device Gemma 4 with about 2B effective parameters. It brings built-in step-by-step thinking, a long context window and support for 140+ languages, giving clearly better reasoning and coding than the smaller models. Needs roughly 3 GB of storage and a phone with plenty of RAM.',
+    ),
+    SlmModelEntity(
+      id: 'gemma4-e4b',
+      name: 'Gemma 4 E4B',
+      family: 'Gemma 4',
+      parameters: 'E4B',
+      fileName: 'gemma-4-E4B-it-Q4_K_M.gguf',
+      url: 'https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf',
+      sizeBytes: 4977171584,
+      summary: 'The most capable model in this app. The larger on-device Gemma 4, with about 4B effective parameters, has the strongest reasoning, coding and multilingual answers of the set. It is a 5 GB download and best suited to flagship phones with 8 GB of RAM or more.',
     ),
   ];
 
