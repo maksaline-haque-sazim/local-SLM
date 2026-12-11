@@ -19,9 +19,27 @@ class ChatPage extends GetView<ChatController> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          controller.model.name,
-          style: AppTypography.getHeading4(isArabic),
+        title: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              controller.model.name,
+              style: AppTypography.getHeading4(isArabic),
+            ),
+            Obx(() {
+              final backend = controller.backendName.value;
+              if (backend == null) {
+                return const SizedBox.shrink();
+              }
+              final label = controller.gpuFallback.value
+                  ? '$backend (GPU unavailable)'
+                  : backend;
+              return Text(
+                label,
+                style: AppTypography.getParagraphSmallRegular(isArabic),
+              );
+            }),
+          ],
         ),
         centerTitle: true,
         leading: IconButton(

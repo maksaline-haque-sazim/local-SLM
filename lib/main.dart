@@ -6,6 +6,7 @@ import 'package:flutter_getx_starter_template/localization/app_translations.dart
 import 'package:flutter_getx_starter_template/routes.dart';
 import 'package:flutter_getx_starter_template/shared/services/env_config.service.dart';
 import 'package:flutter_getx_starter_template/utils/theme/theme.dart';
+import 'package:flutter_getx_starter_template/shared/services/acceleration.service.dart';
 import 'package:flutter_getx_starter_template/utils/theme/theme_service.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -21,6 +22,8 @@ Future<void> main({AppConfig? config, FirebaseOptions? firebaseOptions}) async {
 
   final themeService = await ThemeService().init();
   Get.put(themeService);
+
+  Get.put(await AccelerationService().init(), permanent: true);
 
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_getx_starter_template/features/settings/controllers/settings_controller.dart';
 import 'package:flutter_getx_starter_template/features/settings/widgets/about_tile.dart';
+import 'package:flutter_getx_starter_template/features/settings/widgets/acceleration_tile.dart';
 import 'package:flutter_getx_starter_template/features/settings/widgets/theme_switch_tile.dart';
 import 'package:flutter_getx_starter_template/utils/constants/sizes.dart';
 import 'package:flutter_getx_starter_template/utils/theme/app_typography.dart';
@@ -29,6 +30,8 @@ class SettingsPage extends GetView<SettingsController> {
             ),
             const SizedBox(height: Sizes.xl),
             const ThemeSwitchTile(),
+            const SizedBox(height: Sizes.md),
+            const AccelerationTile(),
             const SizedBox(height: Sizes.md),
             const AboutTile(),
           ],

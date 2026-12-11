@@ -51,3 +51,14 @@ flutter:
     - .env.development
     - .env.staging
     - .env.production
+
+# llamadart native modules. Android adds OpenCL, the GPU path for Qualcomm
+# Adreno phones (Vulkan does not support their drivers). After changing this,
+# run `flutter clean` once.
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_backends:
+        platforms:
+          android-arm64: [cpu, vulkan, opencl]
+          android-x64: [cpu, vulkan, opencl]

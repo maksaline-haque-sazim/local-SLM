@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter_getx_starter_template/domain/entitys/slm_model_entity.dart';
+import 'package:flutter_getx_starter_template/shared/services/acceleration.service.dart';
 import 'package:flutter_getx_starter_template/shared/services/model_download.service.dart';
 import 'package:get/get.dart';
 import 'package:llamadart/llamadart.dart';
@@ -8,14 +11,44 @@ enum ModelLoadStatus { idle, loading, ready, error }
 class ModelService extends GetxService {
   static ModelService get instance => Get.find<ModelService>();
 
-  static const ModelParams _modelParams = ModelParams(
-    contextSize: 4096,
+  static const int _contextSize = 4096;
+
+  static const ModelParams _cpuParams = ModelParams(
+    contextSize: _contextSize,
+    device: ComputeDevice.cpu,
     gpuLayers: 0,
+    preferredBackend: GpuBackend.cpu,
   );
+
+  /// GPU backends tried in order. On Android llamadart's `auto` always means
+  /// the CPU, so each GPU backend is asked for by name: OpenCL first (the
+  /// path for Qualcomm Adreno GPUs), then Vulkan (needs Vulkan 1.2). Elsewhere
+  /// `auto` already picks the GPU (Metal on iOS and macOS).
+  static List<GpuBackend> get _gpuBackends => Platform.isAndroid
+      ? const [GpuBackend.opencl, GpuBackend.vulkan]
+      : const [GpuBackend.auto];
+
+  static ModelParams _gpuParams(GpuBackend backend) => ModelParams(
+    contextSize: _contextSize,
+    device: ComputeDevice.gpu,
+    gpuLayers: ModelParams.maxGpuLayers,
+    preferredBackend: backend,
+  );
+
+  /// Why the GPU could not be used on this device, remembered for the rest
+  /// of the app run so Auto mode does not retry it on every chat.
+  static String? _gpuUnavailableReason;
 
   final Rx<ModelLoadStatus> status = ModelLoadStatus.idle.obs;
 
   final RxnString errorDetails = RxnString();
+
+  /// Backend the loaded model runs on, as reported by llamadart (e.g. "CPU",
+  /// "Metal", "OpenCL"). Null while nothing is loaded.
+  final RxnString backendName = RxnString();
+
+  /// True when Auto mode tried the GPU but the model had to load on the CPU.
+  final RxBool gpuFallback = false.obs;
 
   SlmModelEntity? _loadedModel;
   LlamaEngine? _engine;
@@ -53,17 +86,26 @@ class ModelService extends GetxService {
       final modelPath = await _resolveModelPath(model);
       _throwIfStale(generation);
 
-      final engine = await LlamaEngine.load(
-        LlamaModel(ModelSource.path(modelPath)),
-        params: _modelParams,
-      );
+      final engine = await _loadEngine(modelPath);
 
       if (generation != _generation) {
         await engine.dispose();
         return;
       }
 
+      String? backend;
+      try {
+        backend = await engine.getBackendName();
+      } catch (_) {
+        backend = null;
+      }
+      if (generation != _generation) {
+        await engine.dispose();
+        return;
+      }
+
       _engine = engine;
+      backendName.value = backend;
       _loadedModel = model;
       status.value = ModelLoadStatus.ready;
     } on _StaleLoad {
@@ -74,11 +116,53 @@ class ModelService extends GetxService {
     }
   }
 
+  /// Loads with the saved [AccelerationMode]:
+  /// - CPU: CPU only.
+  /// - GPU: the first GPU backend that loads; if none does, the load fails
+  ///   with the reason so it is clear this device has no usable GPU.
+  /// - Auto: like GPU, but falls back to the CPU when no GPU backend loads.
+  Future<LlamaEngine> _loadEngine(String modelPath) async {
+    gpuFallback.value = false;
+    final mode = AccelerationService.instance.mode.value;
+
+    if (mode != AccelerationMode.cpu) {
+      final knownReason = _gpuUnavailableReason;
+      if (knownReason == null) {
+        final failures = <String>[];
+        for (final backend in _gpuBackends) {
+          try {
+            return await LlamaEngine.load(
+              LlamaModel(ModelSource.path(modelPath)),
+              params: _gpuParams(backend),
+            );
+          } catch (error) {
+            failures.add('${backend.name}: $error');
+          }
+        }
+        _gpuUnavailableReason = failures.join('\n');
+      }
+      if (mode == AccelerationMode.gpu) {
+        throw StateError(
+          'This device has no GPU that llamadart can use. Switch to Auto or '
+          'CPU in Settings.\n$_gpuUnavailableReason',
+        );
+      }
+      gpuFallback.value = true;
+    }
+
+    return LlamaEngine.load(
+      LlamaModel(ModelSource.path(modelPath)),
+      params: _cpuParams,
+    );
+  }
+
   Future<void> _unloadModel() async {
     _generation++;
     final engine = _engine;
     _engine = null;
     _loadedModel = null;
+    backendName.value = null;
+    gpuFallback.value = false;
     status.value = ModelLoadStatus.idle;
     await engine?.dispose();
   }

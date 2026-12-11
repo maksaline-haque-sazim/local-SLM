@@ -35,6 +35,8 @@ class ChatController extends GetxController {
 
   Rx<ModelLoadStatus> get modelStatus => _modelService.status;
   RxnString get modelErrorDetails => _modelService.errorDetails;
+  RxnString get backendName => _modelService.backendName;
+  RxBool get gpuFallback => _modelService.gpuFallback;
 
   bool get canSend =>
       hasPrompt.value &&
